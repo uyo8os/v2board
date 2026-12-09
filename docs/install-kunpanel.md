@@ -92,11 +92,10 @@ location ~* \.(js|css)$ {
 
 ## 5. 添加计划任务
 
-在「计划任务 → 创建任务」选择「Shell 脚本」，设为每 1 分钟运行，填入以下内容。若站点使用其他 PHP 运行用户，将 `kunpanel-www` 改成「网站目录」显示的账号。
+在「计划任务 → 创建任务」选择「Shell 脚本」，设为每 1 分钟运行。「执行用户」选择「网站设置 → 网站目录」显示的运行用户，默认是 `kunpanel-www`。在「网站 → PHP CLI」选择项目使用的 PHP 版本，然后填写命令。
 
 ```sh
-cd /opt/kunpanel/data/websites/roots/api.example.com || exit 1
-runuser -u kunpanel-www -- php artisan schedule:run
+php /opt/kunpanel/data/websites/roots/api.example.com/artisan schedule:run
 ```
 
 保存后手动执行一次，检查任务日志。
